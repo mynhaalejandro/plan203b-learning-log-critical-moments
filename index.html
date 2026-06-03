@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAN 203B · Learning Log & Critical Moments</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0e0c;--paper:#f8f5ef;--cream:#f0ebe0;--warm:#e8e0d0;--border:#d6cfc0;--muted:#7a7468;--accent:#1a4a2e;--gold:#9a7020;--a1c:#1a4a2e;--a1b:#e4efe8;--a2c:#4a2a10;--a2b:#f0e8df;--a3c:#0f2d4a;--a3b:#dce8f0;--a4c:#3a1030;--a4b:#eddde8}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Source Serif 4",Georgia,serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.75}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--ink);display:flex;align-items:center;height:52px;padding:0 2rem}
+.nav-brand{font-family:"Playfair Display",serif;font-size:14px;color:var(--paper);letter-spacing:.02em;margin-right:auto}
+.nav-brand span{font-style:italic;color:rgba(248,245,239,.5)}
+.nav-links{display:flex}
+.nav-link{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(248,245,239,.55);padding:0 16px;height:52px;display:flex;align-items:center;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;border:none;background:none}
+.nav-link:hover{color:var(--paper)}.nav-link.active{color:var(--paper);border-bottom:2px solid var(--gold)}
+.page{display:none;padding-top:52px;min-height:100vh}.page.active{display:block}
+.hero{background:var(--ink);padding:5rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,.025) 79px,rgba(255,255,255,.025) 80px),repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px)}
+.hero-inner{max-width:860px;margin:0 auto;position:relative}
+.hero-eyebrow{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(248,245,239,.4);margin-bottom:1.5rem}
+.hero-title{font-family:"Playfair Display",serif;font-size:clamp(2.8rem,7vw,5rem);line-height:1.05;color:var(--paper);margin-bottom:1rem}
+.hero-title em{font-style:italic;color:rgba(248,245,239,.45)}
+.hero-sub{font-size:15px;font-weight:300;color:rgba(248,245,239,.6);max-width:520px;margin-bottom:3rem;line-height:1.7}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);max-width:600px}
+.hero-stat{background:rgba(248,245,239,.04);padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:4px}
+.hero-stat-num{font-family:"Playfair Display",serif;font-size:2rem;color:var(--paper);line-height:1}
+.hero-stat-label{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,245,239,.4)}
+.hero-nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);max-width:860px;margin-top:2.5rem}
+.hero-nav-card{background:rgba(248,245,239,.04);padding:1.5rem 2rem;cursor:pointer;transition:background .2s;border:none;text-align:left;width:100%}
+.hero-nav-card:hover{background:rgba(248,245,239,.1)}
+.hnc-label{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(248,245,239,.35);margin-bottom:6px}
+.hnc-title{font-family:"Playfair Display",serif;font-size:18px;color:var(--paper);margin-bottom:4px}
+.hnc-desc{font-size:12px;color:rgba(248,245,239,.45);line-height:1.5}
+.section-header{background:var(--cream);border-bottom:1px solid var(--border);padding:2.5rem 2rem 2rem}
+.section-header-inner{max-width:860px;margin:0 auto}
+.section-eyebrow{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.section-title{font-family:"Playfair Display",serif;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;color:var(--ink)}
+.section-title em{font-style:italic;color:var(--muted)}
+.section-content{max-width:860px;margin:0 auto;padding:2.5rem 2rem 4rem}
+.filter-bar{display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;flex-wrap:wrap;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.filter-bar-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fbtn{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;padding:5px 14px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.fbtn:hover{border-color:var(--ink);color:var(--ink)}.fbtn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.search-box{font-family:"JetBrains Mono",monospace;font-size:11px;padding:5px 12px;border:1px solid var(--border);background:white;color:var(--ink);outline:none;width:200px;transition:border-color .15s}
+.search-box:focus{border-color:var(--ink)}.search-box::placeholder{color:var(--muted)}.ml-auto{margin-left:auto}
+.timeline{position:relative}.timeline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--border)}
+.t-entry{position:relative;padding-left:32px;margin-bottom:1.5rem}
+.t-dot{position:absolute;left:0;top:20px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--border)}
+.t-dot.log{border-color:var(--accent);background:var(--a1b)}.t-dot.capstone{border-color:var(--gold);background:#f5edd5}.t-dot.mixed{border-color:var(--a2c);background:var(--a2b)}
+.ecard{background:white;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ecard:hover{border-color:var(--ink)}.ecard.open{border-color:var(--ink);box-shadow:4px 4px 0 var(--warm)}
+.ecard-head{display:flex;align-items:flex-start;gap:12px;padding:14px 18px}
+.ecard-left{flex:1}
+.ecard-date{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.ecard-title{font-family:"Playfair Display",serif;font-size:17px;line-height:1.3;color:var(--ink);margin-bottom:8px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.07em;padding:2px 9px}
+.tag-log{background:var(--a1b);color:var(--a1c)}.tag-capstone{background:#f5edd5;color:var(--gold)}.tag-moment{background:var(--a3b);color:var(--a3c)}
+.ecard-arrow{color:var(--muted);font-size:20px;transition:transform .2s;flex-shrink:0;margin-top:2px;font-style:normal}
+.ecard.open .ecard-arrow{transform:rotate(90deg)}
+.ecard-body{display:none;border-top:1px solid var(--warm)}.ecard-body.open{display:block}
+.ecard-grid{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
+.ecard-field{padding:14px 18px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ecard-field.full{grid-column:1/-1;border-right:none}.ecard-field:nth-child(even){border-right:none}
+.field-label{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.field-label::after{content:"";flex:1;height:1px;background:var(--border)}
+.field-text{font-size:13px;line-height:1.7;color:#2a2820}
+.ecard-moments{padding:14px 18px;background:white;border-top:1px solid var(--border)}
+.moments-label{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mini-moment{border-left:3px solid var(--border);padding:7px 12px;margin-bottom:7px;background:var(--cream)}.mini-moment:last-child{margin-bottom:0}
+.mm-area{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;font-weight:500}
+.mm-title{font-size:12px;font-weight:600;color:var(--ink)}
+.area-block{margin-bottom:3.5rem}
+.area-header{display:flex;align-items:center;gap:14px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:2px solid var(--border)}
+.area-num{font-family:"Playfair Display",serif;font-size:2.5rem;font-weight:700;line-height:1}
+.area-tag{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.area-name{font-family:"Playfair Display",serif;font-size:19px;line-height:1.2}
+.area-count{font-family:"JetBrains Mono",monospace;font-size:10px;margin-left:auto;padding:5px 12px;border:1px solid}
+.moments-list{display:grid;gap:10px}
+.moment-card{background:white;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.moment-card:hover{box-shadow:3px 3px 0 var(--warm)}.moment-card.open{border-color:var(--ink)}
+.mc-head{display:flex;align-items:center;padding:13px 16px;gap:12px}
+.mc-num{font-family:"Playfair Display",serif;font-size:1.4rem;font-weight:700;line-height:1;flex-shrink:0;opacity:.25}
+.mc-title-wrap{flex:1}.mc-title{font-family:"Playfair Display",serif;font-size:15px;line-height:1.35}
+.mc-src{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--muted);margin-top:3px}
+.mc-wc{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--muted);text-align:right;flex-shrink:0}
+.mc-arrow{color:var(--muted);font-size:18px;transition:transform .2s;font-style:normal;flex-shrink:0}
+.moment-card.open .mc-arrow{transform:rotate(90deg)}
+.mc-body{display:none}.mc-body.open{display:block}
+.mc-field{padding:14px 18px;border-top:1px solid var(--warm);background:var(--cream)}
+.mc-field-label{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
+.mc-field-label span{font-size:9px;color:var(--muted);font-style:normal;letter-spacing:0;text-transform:none}
+.mc-field-text{font-size:13.5px;line-height:1.75;color:#2a2820}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.dash-card{background:white;border:1px solid var(--border);padding:1.5rem 1.75rem}
+.dash-label{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.dash-num{font-family:"Playfair Display",serif;font-size:3rem;line-height:1;margin-bottom:.25rem}
+.dash-sub{font-size:13px;color:var(--muted)}
+.req-table{width:100%;border-collapse:collapse;margin-top:1.5rem}
+.req-table th,.req-table td{text-align:left;padding:10px 14px;border:1px solid var(--border);font-size:13px}
+.req-table th{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;background:var(--cream);color:var(--muted);font-weight:400}
+.req-table td:first-child{font-family:"Playfair Display",serif;font-size:15px}
+.pass{color:var(--accent);font-weight:600}
+.bar-wrap{background:var(--warm);height:6px;overflow:hidden;margin-top:4px}.bar-fill{height:100%;background:var(--accent)}
+.milestones{margin-top:2rem}
+.milestone-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.milestone-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.m-done{background:var(--accent)}.m-pend{background:var(--gold)}
+.milestone-date{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);white-space:nowrap;min-width:100px}
+.milestone-name{font-size:13px;flex:1}
+.milestone-badge{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.07em;padding:2px 8px;flex-shrink:0}
+.divider{height:1px;background:var(--border);margin:2rem 0}
+.export-section{text-align:center;padding:3rem 2rem}
+.export-title{font-family:"Playfair Display",serif;font-size:1.8rem;margin-bottom:.5rem}
+.export-sub{color:var(--muted);margin-bottom:2rem;font-size:13px}
+.export-btn{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:14px 32px;background:var(--ink);color:var(--paper);border:none;cursor:pointer;transition:opacity .2s}
+.export-btn:hover{opacity:.8}
+.export-note{font-size:12px;color:var(--muted);margin-top:1.5rem;line-height:1.6}
+.length-guide{background:var(--a3b);border:1px solid var(--a3c);padding:12px 16px;margin-bottom:1.5rem;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--a3c)}
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* hide everything by default */
+  nav, .filter-bar, button, .ecard-arrow, .mc-arrow,
+  .tags, .area-count, .hero, #page-home, #page-dashboard,
+  #page-logs, #page-moments { display: none !important; }
+
+  /* only show the page being printed */
+  .page[data-printing="1"] { display: block !important; padding-top: 0 !important; }
+
+  body { background: white; font-size: 12px; line-height: 1.65; color: #111; margin: 0; }
+  .section-header { background: white; border-bottom: 1px solid #ccc; padding: .75rem 0; margin-bottom: 1rem; }
+  .section-eyebrow { color: #888; font-size: 9px; letter-spacing: .15em; }
+  .section-title { font-size: 1.3rem; }
+  .section-content { padding: 0; }
+
+  /* timeline */
+  .timeline::before { display: none; }
+  .t-entry { padding-left: 0; margin-bottom: .75rem; page-break-inside: avoid; }
+  .t-dot { display: none; }
+
+  /* log cards */
+  .ecard { border: 1px solid #ddd; box-shadow: none; page-break-inside: avoid; }
+  .ecard-body { display: block !important; }
+  .ecard-head { padding: 8px 12px; }
+  .ecard-date { color: #888; font-size: 9px; }
+  .ecard-title { font-size: 13px; margin-bottom: 4px; }
+  .ecard-grid { grid-template-columns: 1fr; background: white; }
+  .ecard-field { border-right: none; border-bottom: 1px solid #eee; padding: 8px 12px; }
+  .ecard-field.full { border-bottom: none; }
+  .field-label { font-size: 8px; color: #999; margin-bottom: 3px; }
+  .field-label::after { display: none; }
+  .field-text { font-size: 12px; }
+  .ecard-moments { padding: 8px 12px; background: white; border-top: 1px solid #eee; }
+  .moments-label { font-size: 8px; color: #999; }
+  .mini-moment { padding: 4px 8px; margin-bottom: 4px; background: #f7f7f7; }
+  .mm-area { font-size: 8px; }
+  .mm-title { font-size: 11px; }
+
+  /* moment cards */
+  .area-block { margin-bottom: 1.5rem; page-break-inside: avoid; }
+  .area-header { padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid #ccc; }
+  .area-num { font-size: 1.4rem; }
+  .area-name { font-size: 13px; }
+  .moments-list { gap: 6px; }
+  .moment-card { border: 1px solid #ddd; page-break-inside: avoid; }
+  .mc-body { display: block !important; }
+  .mc-head { padding: 8px 12px; }
+  .mc-num { font-size: 1rem; }
+  .mc-title { font-size: 13px; }
+  .mc-src { font-size: 9px; color: #888; }
+  .mc-field { padding: 8px 12px; background: white; border-top: 1px solid #eee; }
+  .mc-field-label { font-size: 8px; color: #999; margin-bottom: 3px; }
+  .mc-field-text { font-size: 12px; line-height: 1.65; }
+}
+
+@media(max-width:640px){.hero-stats{grid-template-columns:1fr 1fr}.hero-nav-grid{grid-template-columns:1fr}.ecard-grid{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}.search-box{width:130px}nav{padding:0 1rem}.nav-brand{font-size:12px}.nav-link{padding:0 10px;font-size:10px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">Land Use Planning <span>&#183; Learning Log &amp; Critical Moments</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home',this)">Home</button>
+    <button class="nav-link" onclick="showPage('logs',this)">Learning Logs</button>
+    <button class="nav-link" onclick="showPage('moments',this)">Critical Moments</button>
+    
+    
+    
+  </div>
+</nav>
+<section class="page active" id="page-home">
+  <div class="hero"><div class="hero-inner">
+    <p class="hero-eyebrow">School of Urban and Regional Planning &#183; University of the Philippines Diliman &#183; AY 2025&#8211;2026</p>
+    <h1 class="hero-title"><em>Learning Log &amp;</em><br>Critical Moments</h1>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:rgba(248,245,239,.55);margin-top:.5rem;">Alejandro, Liezheel Mynha Y.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">14</div><div class="hero-stat-label">Log entries</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">13</div><div class="hero-stat-label">Critical moments</div></div><div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Reflection areas</div></div><div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Capstone outputs</div></div>
+      
+      
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);max-width:600px;margin-top:1.5rem">
+  <button onclick="showPage('logs',null)" style="font-family:'Playfair Display',serif;font-size:16px;color:var(--paper);background:rgba(248,245,239,.04);border:none;padding:1.25rem 1.5rem;cursor:pointer;text-align:left;transition:background .2s" onmouseover="this.style.background='rgba(248,245,239,.1)'" onmouseout="this.style.background='rgba(248,245,239,.04)'">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(248,245,239,.35);margin-bottom:4px">Section 01</div>
+    Learning Logs
+  </button>
+  <button onclick="showPage('moments',null)" style="font-family:'Playfair Display',serif;font-size:16px;color:var(--paper);background:rgba(248,245,239,.04);border:none;padding:1.25rem 1.5rem;cursor:pointer;text-align:left;transition:background .2s" onmouseover="this.style.background='rgba(248,245,239,.1)'" onmouseout="this.style.background='rgba(248,245,239,.04)'">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(248,245,239,.35);margin-bottom:4px">Section 02</div>
+    Critical Moments
+  </button>
+</div>
+      <div class="hero-nav-grid" style="display:none">
+      
+    </div>
+  </div></div>
+</section>
+<section class="page" id="page-logs">
+  <div class="section-header"><div class="section-header-inner"><p class="section-eyebrow">Section 01</p><h2 class="section-title">Learning <em>Logs</em></h2></div></div>
+  <div class="section-content">
+    <div class="filter-bar">
+      <span class="filter-bar-label">Filter</span>
+      <button class="fbtn active" onclick="logFilter('all',this)">All</button>
+      <button class="fbtn" onclick="logFilter('log',this)">Learning logs</button>
+      <button class="fbtn" onclick="logFilter('capstone',this)">Capstone</button>
+      <button class="fbtn" onclick="logFilter('moment',this)">Has moments</button>
+      <input class="search-box ml-auto" type="text" placeholder="Search logs&#8230;" oninput="logSearch(this.value)">
+    </div>
+    <div class="timeline" id="log-timeline"></div>
+    <div id="log-empty" style="display:none;text-align:center;padding:3rem;font-family:JetBrains Mono,monospace;font-size:12px;color:var(--muted)">No entries match.</div>
+  </div>
+</section>
+<section class="page" id="page-moments">
+  <div class="section-header"><div class="section-header-inner"><p class="section-eyebrow">Section 02</p><h2 class="section-title">Critical <em>Moments</em></h2></div></div>
+  <div class="section-content">
+    
+    <div id="areas-container"></div>
+  </div>
+</section>
+
+<script>
+function wc(s){return s.trim().split(/\s+/).length}
+const AREAS=[
+  {id:'a1',num:'01',tag:'Area 1',name:'Land Use Planning in a Local Government Setting',color:'var(--a1c)',bg:'var(--a1b)'},
+  {id:'a2',num:'02',tag:'Area 2',name:'Working with a Local Government Unit',color:'var(--a2c)',bg:'var(--a2b)'},
+  {id:'a3',num:'03',tag:'Area 3',name:'View of Yourself as a Land Use Planning Scholar',color:'var(--a3c)',bg:'var(--a3b)'},
+  {id:'a4',num:'04',tag:'Area 4',name:'View of Yourself as a Land Use Planning Professional / Practitioner',color:'var(--a4c)',bg:'var(--a4b)'}
+];
+const M={
+'a1-0':{area:'a1',title:"Plans vs. Reality on the Ground",src:"08 Feb 2026 \u00b7 Thirdspace Activity",
+desc:"During the Thirdspace activity on 08 February 2026, our group visited Oblation Plaza and Area 2 along J.P. Laurel Street inside the UP Diliman campus. I was assigned to analyze both sites through Soja's Thirdspace lens \u2014 examining the firstspace (physical form), secondspace (official designation), and thirdspace (lived, contested space). What struck me most was Area 2: the 2012 UPD Land Use Plan designated it as a specific institutional use zone, yet the actual corridor was visibly commercial \u2014 food stalls, printing shops, convenience stores, and small businesses operating continuously. The gap between what the plan said and what I saw on foot was not a minor discrepancy. It was a complete divergence between official designation and lived spatial reality, visible to anyone who simply walked through the site.",
+why:"This moment was critical to my understanding of land use planning in a local government setting because it gave me my first direct encounter with what planners call the implementation gap \u2014 the distance between a plan as a document and a place as it actually functions. Before this activity, I understood the concept abstractly from readings. Walking through Area 2 made it visceral. A local government can adopt a land use plan with full legal authority, publish it, and archive it \u2014 and the territory can still evolve in a completely different direction if monitoring, enforcement, and community engagement are absent. This shaped my understanding that the plan is not the outcome; it is only the intention. The real measure of planning effectiveness is what happens on the ground, not what is written in the document. I now approach every land use plan I read with this question: what does the actual space look like today, and why does it differ from what the plan says?"},
+'a1-1':{area:'a1',title:"Four Policy Areas Are Always in Tension",src:"10\u201314 Mar 2026 \u00b7 Module 03 Discussion",
+desc:"In the Module 03 discussion, I read Carrido's lead post on the four land use policy areas \u2014 Protection, Production, Settlements, and Infrastructure \u2014 and posted a response using the Kaliwa Dam project and the Zero-Conversion policy as my primary cases. The Kaliwa Dam is a vivid illustration of all four policy areas in direct conflict: it addresses Infrastructure needs (water supply for Metro Manila), threatens a Protection area (the Kaliwa watershed), would displace indigenous communities from their ancestral Settlements, and affects the agricultural Production landscape of the river basin. No technical analysis can resolve these conflicts cleanly \u2014 every allocation is simultaneously a trade-off, and the decision ultimately reflects whose needs the planning system treats as most urgent.",
+why:"This moment was critical to my understanding of LUP in a local government setting because it gave me the clearest diagnostic framework I have for reading any contested land use decision. Before this discussion, I thought of land use conflicts as disputes between competing interests \u2014 developers versus communities, growth versus conservation. The four policy area framework reframes the question more precisely: it asks which public goods are being traded against each other, and on whose behalf. At the LGU level, this framework is immediately applicable. Every major zoning decision, every infrastructure investment, every resettlement program involves an implicit ranking of the four policy areas. When that ranking is made explicit \u2014 when the plan clearly states that it is prioritizing protection over production in a given zone and explains why \u2014 communities can evaluate the decision on its merits. When the ranking is hidden, it tends to reflect the interests of whoever holds political power at the moment of decision."},
+'a1-2':{area:'a1',title:"Resource-Rich LGUs Can Still Fail to Implement Plans",src:"Apr \u2013 22 May 2026 \u00b7 Team Capstone",
+desc:"The team capstone produced what I consider the most important empirical finding of the semester: Quezon City \u2014 the LGU with the largest assessed property value in the Philippines \u2014 achieved only 77.7% compliance for schools, 72.0% for health centers, 63.4% for barangay halls, and a striking 7.1% for road zones under its own 2016 CLUP. The GIS spatial join of 387 facilities against the 2016 QC Zoning Map, combined with the zone-hazard conflict analysis showing all ten priority barangays at High Conflict Severity, produced a clear picture: QC had the financial resources, professional staff, and legal authority to implement its CLUP. What it demonstrably lacked was a functioning monitoring and enforcement system that translated the plan's commitments into actual spatial outcomes.",
+why:"This finding was critical to my understanding of LUP in a local government setting because it conclusively refuted the explanation I had unconsciously accepted for most Philippine planning failures: that LGUs fail to implement plans because they lack resources. If that explanation were correct, QC \u2014 the richest LGU in the country \u2014 should have among the highest compliance rates in the Philippines. The data showed the opposite. This means the binding constraint on CLUP implementation is not financial capacity \u2014 it is institutional will, monitoring capacity, and the political decision to hold deviations accountable. This finding reshapes how I will approach planning practice: I will not accept 'we don't have the budget' as an explanation for implementation failure in well-resourced LGUs. The question I will ask instead is: does the LGU have a functioning monitoring system, and is there political will to act on what it finds?"},
+'a2-0':{area:'a2',title:"Separating Tourist and Residential Circulation as a Governance Decision",src:"08 Mar 2026 \u00b7 Happy Village Group Session",
+desc:"During Interactive Group Session 3, Group 1 completed the Happy Village land use planning exercise, producing a full proposed land use plan for a coastal barangay selecting Eco-Tourism as its development thrust. One of our most deliberate spatial decisions was the circulation network: we routed all tourist traffic from the pier and arrival area through the commercial strip along the coastal road, keeping it entirely out of the residential settlement to the north. Residents were given a separate local access road that bypassed the tourist corridor entirely. This was not a design preference \u2014 it was a governance decision about which community bears the noise, congestion, and safety risks that tourism infrastructure generates. We had to explicitly discuss, as a group, who the plan was for and what the LGU's obligation to its residents was, separate from its obligation to attract visitors.",
+why:"This moment was critical to my understanding of working with a local government unit because it made tangible something that planning literature discusses abstractly: that every infrastructure decision redistributes costs and benefits across different community segments, and the LGU is the institution responsible for managing that redistribution justly. In a real LGU setting, this circulation decision would require community consultation, political negotiation, and likely opposition from commercial interests who prefer maximum tourist exposure to their establishments. The governance question \u2014 who decides, on what basis, and who is accountable for the consequences \u2014 is not resolved by the plan itself. It must be navigated through the LGU's political and administrative processes. This exercise taught me that working with an LGU means working inside these political and distributional tensions, not above them."},
+'a2-1':{area:'a2',title:"Barangay Officials Didn\u2019t Know What the CLUP Said",src:"Apr \u2013 22 May 2026 \u00b7 Team Capstone KII",
+desc:"During the key informant interviews conducted as part of the team capstone, our group interviewed barangay officials in Loyola Heights and Pag-ibig sa Nayon about their experience with the QC CLUP. What we found was striking: the officials were largely unfamiliar with the CLUP as a document, had only occasionally been informed about specific zoning exemptions affecting their barangay, and in at least one case \u2014 the One Katipunan development \u2014 had learned about the city's decision to approve additional building floors through informal channels rather than official communication from the City Planning and Development Department. The barangay officials who are closest to the ground, most attuned to how spatial decisions affect their constituents, and most visible to affected residents were effectively excluded from the CLUP's implementation feedback loop.",
+why:"This moment was critical to my understanding of working with a local government unit because it revealed a structural gap between city-level planning and barangay-level governance reality that I had not anticipated. I had assumed that working with an LGU meant working with a relatively coherent institutional actor \u2014 one with common knowledge of its planning commitments and the ability to communicate decisions across organizational levels. The KII findings showed that assumption was wrong in QC's case. The CLUP was a city-level document that had not been effectively translated into barangay-level awareness or operational guidance. This has direct implications for how I understand effective LGU engagement: it is not sufficient to get a plan adopted at the city council level. The plan's commitments must be communicated to, understood by, and operationally supported for the frontline officials who are the first point of contact between the planning system and the communities it serves."},
+'a2-2':{area:'a2',title:"A Dramatic Finding Demands the Most Rigorous Scrutiny",src:"30 May 2026 \u00b7 Oral Presentation",
+desc:"During the team capstone oral presentation, our group presented a 7.1% road zone compliance rate \u2014 meaning that 79.6% of land designated as ROAD zones in QC's 2016 zoning map was occupied by non-road uses, predominantly residential structures. This was our most dramatic finding and generated the most substantive peer challenge: classmates pointed out that road infrastructure is typically located in many zone types, not exclusively in ROAD zones, and that calculating compliance only against explicit ROAD zone designations likely understated actual road presence and therefore overstated deviation. The feedback was methodologically precise: our rubric had not accounted for the possibility that roads functioning as planned infrastructure might be categorized under a different zone designation in the QC system, making a direct spatial join against ROAD zones an incomplete measure of road infrastructure compliance.",
+why:"This moment was critical to my understanding of working with a local government unit because it taught me that the credibility of planning findings \u2014 and the trust of the institutions those findings are meant to advise \u2014 depends entirely on the defensibility of the methodology behind them. A finding of 7.1% compliance, if methodologically correct, is a powerful accountability instrument: it gives the LGU and civil society a precise, quantified basis for demanding institutional reform. A finding of 7.1% compliance that is methodologically contested becomes a liability: it gives the LGU grounds to dismiss the entire analysis, and it hands critics a concrete example of overreach. Working with or advising an LGU requires that I hold myself to the standard the LGU's own legal and technical staff would apply \u2014 not lower. The more dramatic the conclusion, the more rigorous the evidentiary basis must be."},
+'a3-0':{area:'a3',title:"GIS as an Ethical Tool, Not Just a Technical One",src:"10\u201314 Mar 2026 \u00b7 Module 03 Discussion",
+desc:"In the Module 03 discussion, I proposed GIS-based land suitability analysis as a more nuanced alternative to the Zero-Conversion policy's blanket prohibition on agricultural land conversion. My argument was that GIS could identify which agricultural lands had genuine productivity value worth protecting and which were already degraded, peri-urban, or poorly suited to agriculture \u2014 allowing conversion to be selective rather than absolute. I presented this as a more technically rational approach. But as I wrote the response and read peer reactions, I recognized an uncomfortable gap in my own argument: GIS-based suitability analysis can identify which lands are most productive. It cannot determine whose productivity claim takes priority when a subsistence farmer and a real estate developer both want access to the same land suitability map for opposite purposes.",
+why:"This moment was critical to my development as a land use planning scholar because it forced me to confront the ethical dimension of spatial analysis tools that I had been treating as purely technical instruments. GIS is not neutral. The choice of which indicators to include in a land suitability index, how to weight them, whose spatial data to use, and how to handle classification uncertainty \u2014 each is a value-laden decision that determines whose interests the analysis serves. A suitability index built primarily from soil quality and agricultural yield data will produce different results from one that incorporates indigenous land use patterns, cultural significance, and community livelihood dependence. Both are technically defensible. They are not ethically equivalent. As a planning scholar, my responsibility is not just to produce technically rigorous spatial analysis but to be transparent about the value assumptions embedded in every methodological choice I make."},
+'a3-1':{area:'a3',title:"Planning Is a Relationship, Not a Map",src:"22\u201328 Mar 2026 \u00b7 Module 04 Discussion",
+desc:"During the Module 04 discussion, I engaged with Rondin's lead post on planning technology and posted a response arguing that the most sophisticated spatial analysis tools available to planners today \u2014 GIS, remote sensing, AI-driven scenario modeling \u2014 share a common structural limitation: they produce outputs that communities must be able to understand, trust, and engage with if those outputs are to influence actual behavior. A technically perfect hazard map that community members cannot interpret, do not trust, or were not involved in producing will not change where they build their homes. A CLUP developed without meaningful community participation will be a document that communities relate to as an imposition rather than a commitment. The relationship between the planning system and the communities it governs is the medium through which all technical outputs must travel to become effective.",
+why:"This moment was critical to my development as a land use planning scholar because it reshaped my understanding of what planning outputs are actually for. I had been thinking about planning products \u2014 maps, CLUP documents, zoning ordinances, land use proposals \u2014 as the endpoint of the planning process: the thing the planner produces and the LGU adopts. This discussion pushed me to see them instead as communication artifacts: objects meaningful only to the extent that the communities they address can understand, trust, and act in accordance with them. This is a fundamentally relational understanding of planning \u2014 it locates the measure of a plan's success not in its technical quality but in its social uptake. It also raises the bar considerably for what counts as good planning scholarship: a well-designed CLUP methodology that produces beautiful spatial analysis but is never used or understood by the communities it was meant to serve is not a scholarly success, regardless of its technical sophistication."},
+'a3-2':{area:'a3',title:"Technocrats Have Expertise But Not Power",src:"25 Apr \u2013 03 Jun 2026 \u00b7 Module 05 Discussion",
+desc:"In the Module 05 discussion, I identified what I now think of as the foundational tension in Philippine land use planning: the people with the most technical expertise in spatial analysis, CLUP methodology, and land use regulation \u2014 planners inside LGUs, HLURB/DHSUD technical staff, the academic planning community \u2014 are systematically positioned at a remove from the political decisions that determine whether their expertise is applied. Peer responses from Intalan and Feliciano sharpened this observation with specific cases: in the NGA public lands situation, the technical analysis was clear about what needed to be done; what was absent was political authorization to do it. In the EMBO/Taguig dispute, the spatial data was not contested; what was contested was which political entity had the authority to enforce a conclusion based on that data.",
+why:"This moment was critical to my development as a land use planning scholar because it identified the central research and practice problem I will carry through my career. If planning expertise does not translate into planning outcomes \u2014 if technically sound analyses, carefully designed CLUPs, and rigorous monitoring systems fail to produce the spatial changes they recommend \u2014 then the discipline of land use planning has a fundamental legitimacy problem. Understanding why this gap exists, and under what institutional conditions it can be closed, is the most important scholarly question in Philippine planning. I am now committed to treating this not as a political problem that planners cannot address, but as a research problem: What institutional arrangements, legal frameworks, and political strategies have allowed planning expertise to become politically effective in specific Philippine cases? Those cases are the ones I want to study."},
+'a3-3':{area:'a3',title:"GIS as a Planning Accountability Instrument",src:"Apr \u2013 22 May 2026 \u00b7 Team Capstone",
+desc:"The core methodological contribution of the team capstone was the application of GIS spatial join as a planning accountability instrument: overlaying 387 facility locations against the 2016 QC Zoning Map to produce quantified, spatially located compliance rates for four categories of infrastructure \u2014 schools, health centers, barangay halls, and roads. This was not a novel GIS technique \u2014 spatial join is a standard operation. What was novel, at least in the context of QC's CLUP evaluation, was using it systematically to produce a compliance assessment that translated the CLUP's commitments into a measurable, spatially located scorecard. The results \u2014 77.7%, 72.0%, 63.4%, and 7.1% compliance across four categories \u2014 gave QC's planning performance a precision and visibility that no previous evaluation had produced.",
+why:"This moment was critical to my development as a land use planning scholar because it demonstrated concretely what I had previously understood only theoretically: that the combination of spatial data and a clear evaluative framework can transform a plan from an aspirational document into an accountability instrument. This has scholarly implications beyond the QC case. If this methodology \u2014 spatial join of facility locations against zoning designations \u2014 is replicable across other Philippine LGUs with published CLUPs and accessible spatial databases, it would be possible to produce a comparative compliance assessment across multiple cities and municipalities, identifying patterns in implementation success and failure that a single-case study cannot reveal. The scholarly contribution would be not just the QC findings but the methodology itself: a reproducible, scalable approach to measuring CLUP implementation conformance that any researcher or civil society organization could apply."},
+'a4-0':{area:'a4',title:"System Thinking as a Practitioner Skill",src:"21\u201325 Feb 2026 \u00b7 Philippine LUP System Map",
+desc:"During the Interactive Group Activity, Group 1 was tasked with producing a visual map of the Philippine Land Use Planning System \u2014 not just listing its components but showing how they interact. We identified the key legal mandates (RA 7160, RA 7586, RA 9003, RA 10121, and others), the planning hierarchy from the national NFPP down to the barangay land use plan, the core functions at each level, the institutional actors, and the external drivers including urbanization pressure, climate change, disaster risk, and economic development. The challenge was showing the feedback loops \u2014 how barangay-level conditions inform municipal planning, how national policy constrains local decisions, how civil society input enters the system, and how implementation failures generate pressure for plan revision.",
+why:"This moment was critical to my development as a land use planning professional because it changed how I understand my future role in the planning system. Before this activity, I thought of a planning practitioner primarily as someone who produces plans \u2014 the technical analyst who gathers data, runs the GIS, writes the CLUP chapters, and prepares the zoning ordinance. The system map exercise showed me that every plan a practitioner produces is embedded in a larger system of laws, institutions, political dynamics, and community pressures that shape what the plan can say, what it is permitted to recommend, and what it has any realistic chance of being implemented. A practitioner who does not understand the system cannot understand why their technically sound recommendation was rejected, what political pathway might make it viable, or which institutional partner they need to engage to move forward. System thinking is the foundational competency that determines whether a practitioner's technical expertise ever becomes effective in the world."},
+'a4-1':{area:'a4',title:"Hierarchy of Determinants as a Practitioner\u2019s Ethical Stance",src:"01\u201308 Mar 2026 \u00b7 Module 03 Discussion",
+desc:"In the Module 03 discussion, I applied Serote's framework of land use determinants (physical, economic, social, and governance) to the Mayon Volcano PDZ case and argued for a specific hierarchy: physical safety constraints must anchor all other considerations, social welfare determines the acceptable range of solutions within those physical constraints, economic considerations operate within the space that physical and social requirements define, and governance mechanisms implement what the other three dimensions have established as appropriate. I posted this hierarchy as a deliberate argument about the ordering of values, not just an analytical description \u2014 because the alternative hierarchies being applied in practice (economic development first, social concerns second, physical safety enforced only when politically unavoidable) were producing the repeated pattern of communities resettling in danger zones after each eruption.",
+why:"This moment was critical to my development as a land use planning professional because it was the first time in the course that I made an explicit ethical argument about the normative ordering of planning values \u2014 not just describing what planners do, but arguing for what they should do. As a practitioner, I will face pressure to subordinate physical safety constraints to economic development arguments: the project generates jobs, the site is what the investor wants, the community needs the income more than it needs the safety margin. I now have a principled response to that pressure grounded in a scholarly framework rather than personal preference. Physical constraints are not negotiable \u2014 not because planners have absolute authority, but because the consequences of ignoring them fall on communities that had no meaningful voice in the economic calculation. Having articulated this hierarchy in writing, in the context of a real planning case, I am better prepared to hold it under the kinds of pressure that actual practice will generate."},
+'a4-2':{area:'a4',title:"Without Budget, a Plan Is a Map of Wishes",src:"04\u201316 May 2026 \u00b7 Module 05 Discussion",
+desc:"In the Module 05 discussion on action-oriented implementation, I argued that among the five instruments covered \u2014 Real Property Tax leverage, Eminent Domain, Public Investment Program, Guided Private Investments, and Co-management \u2014 the Public Investment Program (PIP) is the most important because it is the mechanism that converts a CLUP's spatial vision into a funded government commitment. A CLUP without a corresponding PIP is a document that tells the territory what it should become without allocating any public resources to make that transformation happen. It relies entirely on private investment, regulatory compliance, and market forces to produce outcomes the planning system has identified as public goods \u2014 an approach that is optimistic at best and irresponsible at worst, particularly in municipalities where private investment is insufficient to produce the infrastructure, open space, and social facilities the CLUP envisions.",
+why:"This moment was critical to my development as a land use planning professional because it changed how I read LGU planning documents. Before this discussion, I read CLUPs primarily as spatial documents \u2014 looking at land use maps, zoning ordinances, development standards. I now read them simultaneously with the accompanying Local Development Investment Program and Annual Investment Program, because those documents reveal whether the CLUP's commitments are funded. A CLUP that designates 30% of the municipality's land as open space is meaningful only if the investment program includes a funded land acquisition strategy for those spaces. A CLUP that commits to relocating coastal communities out of hazard zones is meaningful only if the resettlement and social preparation programs are budgeted. The PIP is the truth test of the CLUP: it shows whether the LGU is genuinely committed to its plan or has adopted it as a formality to satisfy DILG requirements."},
+'a4-3':{area:'a4',title:"The Most Important Planning Skills Are Relational and Political",src:"Apr \u2013 22 May 2026 \u00b7 Team Capstone",
+desc:"The team capstone project produced its most important finding not through GIS but through key informant interviews. The spatial analysis told us that 7.1% of road zones were compliant, that 33.4% of institutional zones showed encroachment, and that all ten priority barangays had High Conflict Severity in zone-hazard overlap. These are significant findings. But the KII told us something the GIS could not: that barangay officials did not know what the CLUP said, that the City Planning and Development Department had not communicated major zoning decisions to affected barangays, and that the One Katipunan case was understood by barangay officials primarily through informal channels. This finding about institutional communication failure was the most actionable in our entire report, and it came from talking to people, not from analyzing spatial data.",
+why:"This moment was critical to my development as a land use planning professional because it confirmed, through my own research experience, something I had accepted intellectually but not yet experienced directly: that the most important planning skills are the relational and political ones, not the technical ones. Technical competence \u2014 GIS analysis, CLUP methodology, land suitability assessment, zoning ordinance drafting \u2014 is the entry requirement for professional practice. It is the credential that earns a place at the table where planning decisions are made. But the decisions themselves are shaped by relationships: by whether the city planning office and the barangays trust each other enough to share information, by whether elected officials are willing to enforce a plan that constrains a politically connected developer, by whether affected communities have been engaged early enough to build the legitimacy that makes a planning decision durable. Developing these relational and political skills is the work of a lifetime in practice, and I am just beginning it."}
+};
+const ENTRIES=[
+{date:'08 Feb 2026',type:'mixed',title:'Thirdspace activity \u2014 Oblation Plaza & Area 2',tasks:'Visited Oblation Plaza & Area 2, J.P. Laurel St. Conducted interviews with visitors (Isaac, David). Analyzed firstspace, secondspace, and thirdspace of assigned sites.',learning:'Space is not just a physical container \u2014 it is socially produced. The gap between the 2012 UPD Land Use Plan designation and the actual commercial use of Area 2 was striking.',reflection:"This was my first time applying Soja's Thirdspace concept in the field. Reading a land use plan document is very different from walking through the space it describes.",mkeys:['a1-0']},
+{date:'15 Feb 2026',type:'log',title:'Module 02 lead discussion \u2014 complexity of socio-spatial systems',tasks:"Prepared sketchnote on Serote's 3 dimensions. Posted discussion questions on UVL\u00ea. Facilitated peer responses throughout the week.",learning:'Effective land use planning requires all three dimensions (technical, political, ideological) to be aligned. Technology redistributes power \u2014 who controls data matters as much as the data itself.',reflection:'Facilitating a discussion is harder than just answering questions. I had to understand the readings deeply enough to frame questions that would generate insight from others.',mkeys:[]},
+{date:'17\u201320 Feb 2026',type:'log',title:'Module 02 forum \u2014 monitoring peer responses',tasks:'Monitored and responded to Module 02 forum replies from Carrido, Feliciano, Sarmiento, Rondin, Cortez, Eijansantos, Torralba, De Francia, Intalan, Buela, Querubin, Maniquiz, Solilapsi.',learning:'Planning is not linear. Misalignment causes real harm \u2014 Southville (De Francia), Tacloban post-Yolanda (Feliciano, Cortez). Participatory planning is the consistent thread.',reflection:"Reading everyone's cases made me realize how much Philippine planning history I still need to learn. The SDG Park dispute at UP is a microcosm of every land use conflict we studied.",mkeys:[]},
+{date:'21\u201325 Feb 2026',type:'mixed',title:'Interactive group activity \u2014 Philippine Land Use Planning System Map',tasks:'Group 1 (Alejandro, Eijansantos, Querubin, Sarmiento). Mapped the Philippine LUP system across legal mandates, governance levels, institutions, and external drivers.',learning:'The Philippine LUP system is a multi-scalar, adaptive system with continuous feedback loops. No single law or actor determines outcomes \u2014 the interaction matters.',reflection:"Building the system map forced me to see LUP as a whole \u2014 a living governance structure. The updated version reflects how our group's understanding deepened within 24 hours.",mkeys:['a4-0']},
+{date:'01\u201308 Mar 2026',type:'mixed',title:'Module 03 discussion \u2014 land use decisions (Mayon Volcano PDZ)',tasks:"Read Sarmiento's lead post on Serote's determinants. Posted response on Mayon Volcano PDZ. Proposed hierarchy: Physical \u2192 Social \u2192 Economic \u2192 Governance.",learning:'Land use decisions are never purely technical \u2014 they result from negotiation among physical limits, community values, economic pressures, and stakeholder motives.',reflection:'Choosing the Mayon case challenged me to think about planning in conflict zones \u2014 where the right decision and the lived reality diverge.',mkeys:['a4-1']},
+{date:'08 Mar 2026',type:'mixed',title:'Interactive Group Session 3 \u2014 Happy Village Land Use Plan',tasks:"Group 1: Alejandro, Querubin & Sarmiento. Completed 5 worksheets: Vision 2040, Current Land Use, Development Thrust scoring matrix, Structure Plan, Proposed Land Use Plan. Selected Eco-Tourism.",learning:"Every land use decision involves a trade-off. The development thrust matrix made explicit what is usually implicit. Comparing Group 2's output showed the same problem can yield different but equally defensible plans.",reflection:'The Happy Village exercise was the first time I produced an actual proposed land use plan. The hardest part was the coastal zone \u2014 relocating households felt personal.',mkeys:['a2-0']},
+{date:'10\u201314 Mar 2026',type:'mixed',title:'Module 03 discussion \u2014 Kaliwa Dam & Zero-Conversion policy',tasks:"Read Carrido's lead post on the four policy areas. Posted response on Kaliwa Dam and Zero-Conversion policy using GIS-based land suitability analysis.",learning:'Land is finite \u2014 every allocation for one policy area is a trade-off against another. The Zero-Conversion debate showed food security and shelter rights are not inherently competing.',reflection:'My response used GIS as the anchoring tool, but the real lesson is that no spatial analysis resolves the ethical question of whose welfare counts more. That is a political and normative judgment.',mkeys:['a1-1','a3-0']},
+{date:'06 Mar \u2013 27 Mar 2026',type:'capstone',title:'Team Capstone \u2014 Concept Note & Prospectus (QC CLUP evaluation)',tasks:"Chose QC CLUP evaluation. Defined dual framework: Conformance (GIS) + Performance (KII). 4 categories. Selected Loyola Heights and Pag-ibig sa Nayon for KII. Submitted Concept Note (06 Mar) and Prospectus (27 Mar).",learning:"Choosing QC was itself a planning argument: if the richest LGU cannot implement its CLUP, the problem is structural. Designing the dual framework required defining what compliant means and what counts as deviation.",reflection:"Writing the Concept Note forced me to justify our choice of QC in scholarly terms. Methodological design has real stakes.",mkeys:[]},
+{date:'22\u201328 Mar 2026',type:'mixed',title:'Module 04 discussion \u2014 planning tools, GIS, and technology limits',tasks:"Read Rondin's lead post on rational-comprehensive planning, GIS, remote sensing, MCE, scenario modeling, AI-driven analytics. Posted responses emphasizing community knowledge alongside technology.",learning:'Technology is only as good as the institutions and participation frameworks around it. GIS can show where flooding occurs; it cannot explain why people keep living in flood zones.',reflection:'My response was genuinely difficult to write because it required me to be honest about the limits of the tools I find most interesting. Technology is an enabler, not a fix.',mkeys:['a3-1']},
+{date:'25 Apr \u2013 03 Jun 2026',type:'mixed',title:'Module 05 discussion \u2014 control-oriented implementation (EMBO/NGA)',tasks:"Read De Francia's lead post on private property rights vs. public regulatory authority. Posted response on EMBO/Makati-Taguig jurisdiction dispute and NGA public land management.",learning:'Control-oriented planning is the exercise of public authority to define what private land can and cannot do. Jurisdiction itself is contested. NGA failures stem from overlapping mandates and political interference.',reflection:'My response anchored on GIS, but Intalan and Feliciano reminded me that the root cause is political: technocrats have the expertise but not the power. Both layers must stay visible.',mkeys:['a3-2']},
+{date:'04\u201316 May 2026',type:'mixed',title:'Module 05 discussion \u2014 action-oriented implementation (Eastwood City & PIP)',tasks:"Read Intalan's lead post on five implementation instruments. Posted response on QC's Eastwood City as Guided Private Investments and PIP as the most effective action-oriented tool.",learning:'Action-oriented tools move the LGU from referee to facilitator. PIP is the most powerful because it ties fiscal commitment to spatial goals; without budget, a CLUP is just a wish list.',reflection:"Choosing Eastwood City felt right because I could situate it in QC's CLUP. Writing the Q2 response forced me to think about which tool I would actually reach for as a planner \u2014 I kept coming back to PIP.",mkeys:['a4-2']},
+{date:'20 May \u2013 03 Jun 2026',type:'log',title:'Module 06 discussion \u2014 MEAL framework (monitoring, evaluation, accountability, learning)',tasks:"Read Feliciano's lead post on conformance vs. performance-based evaluation. Posted responses on GIS and hazard assessment and M&E as a continuous process.",learning:'Conformance without performance is planning failure. The MEAL framework repositions M&E from a terminal audit to a continuous feedback loop that adjusts decisions as evidence accumulates.',reflection:"My Q1 response was careful and somewhat abstract \u2014 a missed opportunity to be specific and personal. De Francia's road elevation example was far more vivid. The final paper needs names and places.",mkeys:[]},
+{date:'Apr \u2013 22 May 2026',type:'capstone',title:'Team Capstone \u2014 GIS analysis, KII, and written report',tasks:'GIS spatial join: 387 facilities vs 2016 QC Zoning Map. Compliance: Schools 77.7%, Health Centers 72.0%, Barangay Halls 63.4%, Roads 7.1%. Zone-Hazard Conflict: all 10 priority barangays rated High Conflict Severity. KII in Loyola Heights and Pag-ibig sa Nayon. Submitted Written Report 22 May 2026.',learning:'Conformance without performance is planning failure. GIS made failures visible. KII revealed what numbers miss: barangay officials did not know what the CLUP said.',reflection:"The One Katipunan case was the most vivid moment of the capstone: city approved additional building floors over barangay objections without explaining the rationale. Not a GIS failure. A governance failure.",mkeys:['a1-2','a2-1','a3-3','a4-3']},
+{date:'30 May 2026',type:'capstone',title:'Team Capstone \u2014 oral presentation & peer feedback',tasks:'Presented to Prof. Gamboa and class. Recommendations: institutionalize GIS-based monitoring; reassess INST zones; translate hazard policies to no-build zones; strengthen LGU-barangay coordination; use Anticipatory Governance. Received four substantive peer comments.',learning:"A CLUP is not a technical document \u2014 it is a governance commitment. QC's Level 2 captures the tragedy: plan exists, zoning exists, staff exists, budget exists. What is missing is institutional will and monitoring capacity.",reflection:"During Q&A, responding to questions about our rubric choices encouraged me to reflect on the decisions behind our methodology. A finding is only as strong as the method that produced it.",mkeys:['a2-2']}
+];
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  else{const map={home:0,logs:1,moments:2,dashboard:3};const all=document.querySelectorAll('.nav-link');if(all[map[id]])all[map[id]].classList.add('active');}
+  window.scrollTo(0,0);
+}
+let logF='all',logS='';
+function logFilter(f,btn){logF=f;document.querySelectorAll('#page-logs .fbtn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderLogs();}
+function logSearch(v){logS=v.toLowerCase();renderLogs();}
+function entryMatches(e){
+  if(logF==='log'&&e.type==='capstone')return false;
+  if(logF==='capstone'&&e.type!=='capstone')return false;
+  if(logF==='moment'&&(!e.mkeys||!e.mkeys.length))return false;
+  if(logS){const hay=[e.title,e.date,e.tasks,e.learning,e.reflection].join(' ').toLowerCase();if(!hay.includes(logS))return false;}
+  return true;
+}
+function renderLogs(){
+  const tl=document.getElementById('log-timeline');
+  const empty=document.getElementById('log-empty');
+  const vis=ENTRIES.filter(entryMatches);
+  if(!vis.length){tl.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  tl.innerHTML=vis.map((e,i)=>buildLog(e,i)).join('');
+}
+function buildLog(e,i){
+  const dotC=e.type==='capstone'?'capstone':(e.mkeys&&e.mkeys.length?'mixed':'log');
+  const tags=[];
+  if(e.type==='capstone')tags.push('<span class="tag tag-capstone">Capstone</span>');
+  else tags.push('<span class="tag tag-log">Learning log</span>');
+  if(e.mkeys&&e.mkeys.length)tags.push(`<span class="tag tag-moment">${e.mkeys.length} moment${e.mkeys.length>1?'s':''}</span>`);
+  const momHtml=(e.mkeys&&e.mkeys.length)?`<div class="ecard-moments"><div class="moments-label">Critical moments linked</div>${e.mkeys.map(k=>{const m=M[k];const a=AREAS.find(x=>x.id===m.area);return`<div class="mini-moment" style="border-color:${a.color}"><div class="mm-area" style="color:${a.color}">${a.tag}</div><div class="mm-title">${m.title}</div></div>`;}).join('')}</div>`:'';
+  return`<div class="t-entry"><div class="t-dot ${dotC}"></div><div class="ecard" id="ec-${i}" onclick="toggleLog(${i})"><div class="ecard-head"><div class="ecard-left"><div class="ecard-date">${e.date}</div><div class="ecard-title">${e.title}</div><div class="tags">${tags.join('')}</div></div><i class="ecard-arrow">\u203a</i></div><div class="ecard-body" id="eb-${i}"><div class="ecard-grid"><div class="ecard-field"><div class="field-label">Activities / Tasks done</div><div class="field-text">${e.tasks}</div></div><div class="ecard-field"><div class="field-label">Learning</div><div class="field-text">${e.learning}</div></div><div class="ecard-field full"><div class="field-label">Reflection</div><div class="field-text">${e.reflection}</div></div></div>${momHtml}</div></div></div>`;
+}
+function toggleLog(i){
+  const card=document.getElementById('ec-'+i);const body=document.getElementById('eb-'+i);
+  const open=card.classList.contains('open');
+  document.querySelectorAll('.ecard.open').forEach(c=>c.classList.remove('open'));
+  document.querySelectorAll('.ecard-body.open').forEach(b=>b.classList.remove('open'));
+  if(!open){card.classList.add('open');body.classList.add('open');}
+}
+function renderMoments(){
+  const container=document.getElementById('areas-container');
+  container.innerHTML=AREAS.map(area=>{
+    const keys=Object.keys(M).filter(k=>k.startsWith(area.id+'-')).sort((a,b)=>+a.split('-')[1]-+b.split('-')[1]);
+    return`<div class="area-block"><div class="area-header"><div class="area-num" style="color:${area.color}">${area.num}</div><div><div class="area-tag">${area.tag}</div><div class="area-name">${area.name}</div></div><div class="area-count" style="border-color:${area.color};color:${area.color}">${keys.length} moments</div></div><div class="moments-list">${keys.map((k,mi)=>buildMoment(k,mi,area)).join('')}</div></div>`;
+  }).join('');
+}
+function buildMoment(key,mi,area){
+  const m=M[key];const dw=wc(m.desc),ww=wc(m.why),tw=dw+ww;
+  return`<div class="moment-card" id="mc-${key}"><div class="mc-head" onclick="toggleMoment('${key}')"><div class="mc-num" style="color:${area.color}">${String(mi+1).padStart(2,'0')}</div><div class="mc-title-wrap"><div class="mc-title">${m.title}</div><div class="mc-src">${m.src}</div></div><i class="mc-arrow">\u203a</i></div><div class="mc-body" id="mb-${key}"><div class="mc-field"><div class="mc-field-label">Brief description</div><div class="mc-field-text">${m.desc}</div></div><div class="mc-field"><div class="mc-field-label">Why it was critical to my development</div><div class="mc-field-text">${m.why}</div></div></div></div>`;
+}
+function toggleMoment(key){
+  const card=document.getElementById('mc-'+key);const body=document.getElementById('mb-'+key);
+  const open=card.classList.contains('open');
+  document.querySelectorAll('.moment-card.open').forEach(c=>c.classList.remove('open'));
+  document.querySelectorAll('.mc-body.open').forEach(b=>b.classList.remove('open'));
+  if(!open){card.classList.add('open');body.classList.add('open');}
+}
+renderLogs();renderMoments();
+
+function printPage(){
+  // mark which page is active
+  const active = document.querySelector('.page.active');
+  if(active) active.setAttribute('data-printing','1');
+  window.print();
+  if(active) active.removeAttribute('data-printing');
+}
+
+</script>
+</body>
+</html>
